@@ -1,0 +1,155 @@
+safety-ai-landing/
+├── package.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vite.config.js
+├── index.html
+├── README.md
+└── src/
+    ├── main.jsx
+    ├── index.css
+    └── SafetyAILanding.jsx
+{
+  "name": "safety-ai-landing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.411.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.4.10",
+    "vite": "^5.4.8"
+  }
+}
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+});<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safety AI – Personalized Health Meal Planning</title>
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html># SAFETY AI Landing Page
+
+A responsive, accessibility-focused landing page for the SAFETY AI meal-planning platform.
+
+## 🚀 How to Run
+
+1. Install dependencies
+```bash
+npm install
+npm run dev
+http://localhost:5173
+
+---
+
+## **7. src/main.jsx**
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import SafetyAILanding from "./SafetyAILanding";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <SafetyAILanding />
+  </React.StrictMode>
+);
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+import { motion } from "framer-motion";
+import { Shield, Brain, Leaf, Accessibility, ShoppingBag, Sparkles } from "lucide-react";
+
+export default function SafetyAILanding() {
+  const features = [
+    { icon: <Brain className="h-8 w-8 text-blue-600" />, title: "AI Meal Planning", desc: "Personalized, condition-aware meal plans tailored to chronic health conditions, including dysphagia and eating disorders." },
+    { icon: <Leaf className="h-8 w-8 text-green-600" />, title: "Zero Waste & Surplus Produce", desc: "Smart ingredient planning and D2C surplus produce kits to minimize food waste and reduce costs." },
+    { icon: <Accessibility className="h-8 w-8 text-purple-600" />, title: "Accessibility First", desc: "Voice navigation, Braille support, subtitles, and neurodivergent-friendly modes ensure inclusivity for every user." },
+    { icon: <Shield className="h-8 w-8 text-amber-600" />, title: "Clinical Safety Checks", desc: "Built-in dysphagia safety validation, allergen detection, and drug–food interaction alerts." },
+    { icon: <ShoppingBag className="h-8 w-8 text-rose-600" />, title: "Smart Shopping & Delivery", desc: "Generate shopping lists, scan barcodes, and connect with eco-friendly food kit partners." },
+    { icon: <Sparkles className="h-8 w-8 text-teal-600" />, title: "AI Cooking Avatar", desc: "Interactive cooking assistant with real-time voice, visual, and accessibility guidance." },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white text-gray-900">
+      <section className="text-center py-24 px-6">
+        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-5xl font-extrabold mb-4 text-blue-700">SAFETY AI</motion.h1>
+        <p className="max-w-2xl mx-auto text-lg text-gray-600 mb-8">The world’s first AI-driven meal planning platform designed for people managing complex health conditions — safe, inclusive, and sustainable.</p>
+        <button className="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition text-lg">Get Early Access</button>
+      </section>
+      <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 px-8 py-16 max-w-7xl mx-auto">
+        {features.map((f,i)=>(
+          <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i*0.1 }}>
+            <div className="shadow-md hover:shadow-lg transition rounded-2xl p-6 text-center bg-white">
+              <div className="flex justify-center mb-4">{f.icon}</div>
+              <h3 className="text-xl font-semibold mb-2">{f.title}</h3>
+              <p className="text-gray-600 text-sm">{f.desc}</p>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+      <section className="bg-blue-700 text-white py-20 text-center px-8">
+        <h2 className="text-3xl font-bold mb-4">Safety Meets Compassion</h2>
+        <p className="max-w-2xl mx-auto text-blue-100 mb-8">SAFETY AI ensures every recommendation meets the highest clinical safety standards — empowering users, caregivers, and clinicians to collaborate through food.</p>
+        <button className="bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-100 transition">Learn More</button>
+      </section>
+      <footer className="py-10 text-center text-gray-500 border-t mt-10">
+        <p>© {new Date().getFullYear()} SAFETY AI. All rights reserved.</p>
+        <div className="flex justify-center space-x-4 mt-4">
+          <a href="#" className="hover:text-blue-600">Privacy Policy</a>
+          <a href="#" className="hover:text-blue-600">Terms of Service</a>
+          <a href="#" className="hover:text-blue-600">Contact</a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+};
